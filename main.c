@@ -25,29 +25,26 @@ int main(int argc, char *argv[]) {
 
     Automato afnd, afd;
     
-    // Passo 1: Inicialização e Carga do AFND
+    // inicialização do AFND
     iniciaAutomato(&afnd);
-    printf("LFA - Iniciando processamento do arquivo: %s\n", arquivo);
+    printf("LFA - Leitura no arquivo: %s\n", arquivo);
     carregarArquivo(arquivo, &afnd);
 
     
-    imprimirTabela(&afnd, "AFND GERADO");
+    imprimirTabela(&afnd, "AFND Inicial"); // motra o afnd antes das mudancas de determinização
 
-    // Passo 2: Determinização
+    // faz a determinização
     determinizar(&afnd, &afd);
-    //imprimirTabela(&afd, "AFD DETERMINIZADO");
-
-    // Passo 3: Remoção de Estados Inalcançáveis
+    // tira os estados Inalcancaveis
     removerInalcancaveis(&afd);
-    //imprimirTabela(&afd, "AFD SEM ESTADOS INALCANÇÁVEIS");
-
-    // Passo 4: Remoção de Estados Mortos
+    // tira os estados mortos
     removerMortos(&afd);
-    //imprimirTabela(&afd, "AFD SEM ESTADOS MORTOS");
+    // imprime a tabela depois desses processos 
+    imprimirTabela(&afd, "AFD - Detrminizado e sem estados inalcancaveis e mortos");
 
-    // Passo 5: Adição do Estado de Erro (Como Estado Final)
+    // coloca os estado de erro (Como Estado Final)
     adicionarEstadoErro(&afd);
-    imprimirTabela(&afd, "AFD FINAL COM ESTADO DE ERRO ");
+    imprimirTabela(&afd, "AFD - Com estado de erro");
 
     return 0;
 }
